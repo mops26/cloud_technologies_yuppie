@@ -35,7 +35,7 @@ Bad practices:
 cats-bad 1,83 GB, 50.08 s
 cats-good 292MB, 2.92 s
 
-![размеры образов](docs/images_sizes.png)
+![размеры образов](docs/image_sizes.png)
 
 ![whoami](docs/whoami.png)
 
