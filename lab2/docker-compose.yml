@@ -1,0 +1,48 @@
+services:
+  db:
+    image: postgres:16.4
+    environment:
+      POSTGRES_USER: cats
+      POSTGRES_PASSWORD: cats
+      POSTGRES_DB: cats
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [db_net]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cats -d cats"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.good
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: cats
+      DB_USER: cats
+      DB_PASSWORD: cats
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [db_net, front_net]
+
+  frontend:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    ports:
+      - "8080:80"
+    depends_on: [backend]
+    networks: [front_net]
+
+networks:
+  front_net:
+  db_net:
+
+volumes:
+  pgdata:
