@@ -6,10 +6,10 @@
 
 Bad practices:
 1) В нем я не фиксировала версию базового образа, FROM python:latest, из-за чего сборка сначала упала, я заменила ее на python 3.13, для которого нет готовых wheels psycopg2-binary и pydantic-core, pip пытался собрать их из исходников, но не смог
-2)нет .dockerignore
-3)запуск от root, нет юзера
-4)COPY стоит до pip install, поэтому любое изменение кода будет ломать кеш и переустанавливать зависимости
-5)apt-get update и install разными RUN, в финальном образе остаются gcc, vim, curl
+2) нет .dockerignore
+3) запуск от root, нет юзера
+4) COPY стоит до pip install, поэтому любое изменение кода будет ломать кеш и переустанавливать зависимости
+5) apt-get update и install разными RUN, в финальном образе остаются gcc, vim, curl
 6) pip install без --no-cache-dir
 7) написала пароль БД в env, докер сам предупреждает что не стоит для sensitive data использовать env
 
@@ -25,7 +25,7 @@ Bad practices:
 3) зафиксировала версию базового образа
 4) есть .dockerignore чтоб всякий мусор не оставался
 5) правильный порядок слоев, сначала requirements, потом pip install, затем main.py
-6)healthcheck без curl, через urllib
+6) healthcheck без curl, через urllib
 7) пароль передается через yml, а не в env
 
 ![yml](docs/yml.png)
