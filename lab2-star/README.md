@@ -18,8 +18,8 @@
 
 Переподключаться к БД backend умел и раньше: он открывает новое соединение на каждый запрос, поэтому после возвращения БД всё работает без перезапуска backend.
 
-![](image.png)
-![](image-1.png)
+![](docs/image.png)
+![](docs/image-1.png)
 
 **Демонстрация**
 
@@ -33,9 +33,9 @@
 - запись Barsik на месте, потому что данные лежат в именованном томе pgdata
 - в логах БД видно database system was interrupted и automatic recovery in progress, потом ready to accept connections
 
-![](image-2.png)
-![](image-3.png)
-![](image-4.png)
+![](docs/image-2.png)
+![](docs/image-3.png)
+![](docs/image-4.png)
 
 **2. Лимиты под нагрузкой**
 
@@ -48,9 +48,9 @@
 - hey: только 25 ответов 200 и 16 648 ошибок connection reset by peer. Успешные ответы шли 6–20 с (в среднем 13 с).
 - RestartCount=3, OOMKilled=false. Судя по логам, backend не падал с ошибкой Python. Почему он перезапускался, я точно не выяснила. Возможно, healthcheck не успевал отвечать за таймаут из-за нагрузки, но это не проверено.
 
-![](image-5.png)
-![](image-6.png)
-![](image-7.png)
+![](docs/image-5.png)
+![](docs/image-6.png)
+![](docs/image-7.png)
 
 **OOM: backend 0.5 CPU / 16M**
 
@@ -59,27 +59,22 @@
 - docker compose up -d завершился ошибкой dependency backend failed to start ... unhealthy, frontend остался в статусе Created: он ждёт здорового backend
 - логи backend пустые: процесс убивают раньше, чем он что-то успевает написать
 
-![](image-8.png)
-![](image-9.png)
-![](image-10.png)
+![](docs/image-8.png)
+![](docs/image-9.png)
+![](docs/image-10.png)
 
 **Подбор значений**
 
 Сравнивала на одной нагрузке (GET, -c 50, 30 с):
 
-| Лимиты backend | 200 OK | Ошибки | Что наблюдала
-
+| Лимиты backend | 200 OK | Ошибки | Что наблюдала |
 | --- | --- | --- | --- |
-
 | 0.1 CPU / 128M | 25 | 16 648 (connection reset) | троттлинг (535 из 541 периодов), RestartCount=3, ответы 6–20 с |
-
-| 0.5 CPU / 512M | 204 | 14 (таймауты hey по 20 с) | работает, средний ответ 7.3 с | 
-
+| 0.5 CPU / 512M | 204 | 14 (таймауты hey по 20 с) | работает, средний ответ 7.3 с |
 | 0.5 CPU / 256M | 191 | 0 | стабильно: OOMKilled=false, RestartCount=0, память 193.6 MiB из 256 MiB (~76%), CPU около 51% |
-
-| 0.5 CPU / 16M | не стартует | - | OOM, RestartCount=11 |
+| 0.5 CPU / 16M | — (не стартует) | — | OOM, RestartCount=11 |
 
 В строках 0.1 CPU / 128M и 0.5 CPU / 512M различается и CPU, и память, так что разницу нельзя целиком списать на CPU.
 
-![](image-11.png)
-![](image-12.png)
+![](docs/image-11.png)
+![](docs/image-12.png)
