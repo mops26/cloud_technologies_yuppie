@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>тест какой ты кот?</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        form {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        input, button {
+            padding: 8px;
+            font-size: 16px;
+        }
+
+        .result {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+            .result img {
+                max-width: 350px;
+                border-radius: 12px;
+            }
+
+            .result h2 {
+                margin: 8px 0;
+            }
+
+        .history li {
+            margin: 6px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>тест какой ты кот!</h1>
+
+    <form id="f">
+        <input name="name" placeholder="Твоё имя" required>
+        <input name="birth_date" type="date" required>
+        <button>Узнать</button>
+    </form>
+
+    <div class="result" id="result"></div>
+
+    <h3>Ранее спрашивали:</h3>
+    <ul class="history" id="history"></ul>
+
+    <script>
+const API = "http://localhost:8000";
+
+async function loadHistory() {
+  const r = await fetch(`${API}/api/cats`);
+  const cats = await r.json();
+  document.getElementById("history").innerHTML = cats
+    .map(c => `<li><b>${c.name}</b> (${c.birth_date.slice(0,10)}) — ${c.cat_type}</li>`)
+    .join("");
+}
+
+document.getElementById("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const body = {
+    name: fd.get("name"),
+    birth_date: fd.get("birth_date"),
+  };
+  const r = await fetch(`${API}/api/cats`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const c = await r.json();
+  document.getElementById("result").innerHTML = `
+    <h2>${c.name}, ты — ${c.cat_type}!</h2>
+    <img src="${c.image_url}" alt="cat">
+  `;
+  loadHistory();
+});
+
+loadHistory();
+    </script>
+</body>
+</html>

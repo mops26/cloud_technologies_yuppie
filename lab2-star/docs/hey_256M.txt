@@ -1,0 +1,57 @@
+Unable to find image 'williamyeh/hey:latest' locally
+latest: Pulling from williamyeh/hey
+1bea00097d8d: Pulling fs layer
+921b31ab772b: Pulling fs layer
+921b31ab772b: Download complete
+1bea00097d8d: Download complete
+921b31ab772b: Pull complete
+921b31ab772b: Pull complete
+1bea00097d8d: Pull complete
+Digest: sha256:6e63ae9c5801204cf7abe22c9ddf82d1bcbc7140ffd206a9bd83a8a643dcd6f2
+Status: Downloaded newer image for williamyeh/hey:latest
+
+Summary:
+  Total:	37.2762 secs
+  Slowest:	13.2125 secs
+  Fastest:	3.2018 secs
+  Average:	8.8225 secs
+  Requests/sec:	5.1239
+  
+  Total data:	111879778 bytes
+  Size/request:	585758 bytes
+
+Response time histogram:
+  3.202 [1]	|■
+  4.203 [0]	|
+  5.204 [7]	|■■■■
+  6.205 [7]	|■■■■
+  7.206 [13]	|■■■■■■■
+  8.207 [24]	|■■■■■■■■■■■■■■
+  9.208 [70]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  10.209 [23]	|■■■■■■■■■■■■■
+  11.210 [19]	|■■■■■■■■■■■
+  12.211 [23]	|■■■■■■■■■■■■■
+  13.213 [4]	|■■
+
+
+Latency distribution:
+  10% in 6.7966 secs
+  25% in 7.9883 secs
+  50% in 8.3941 secs
+  75% in 10.1890 secs
+  90% in 11.5866 secs
+  95% in 11.7897 secs
+  99% in 13.2125 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0021 secs, 3.2018 secs, 13.2125 secs
+  DNS-lookup:	0.0016 secs, 0.0000 secs, 0.0066 secs
+  req write:	0.0002 secs, 0.0000 secs, 0.0017 secs
+  resp wait:	8.2703 secs, 3.1925 secs, 13.2103 secs
+  resp read:	0.5493 secs, 0.0002 secs, 4.6437 secs
+
+Status code distribution:
+  [200]	191 responses
+
+
+

@@ -1,0 +1,47 @@
+
+Summary:
+  Total:	46.9831 secs
+  Slowest:	19.7954 secs
+  Fastest:	3.5778 secs
+  Average:	13.1884 secs
+  Requests/sec:	2.3200
+  
+  Total data:	15229708 bytes
+  Size/request:	585758 bytes
+
+Response time histogram:
+  3.578 [1]	|■■■■■
+  5.200 [0]	|
+  6.821 [2]	|■■■■■■■■■■
+  8.443 [0]	|
+  10.065 [1]	|■■■■■
+  11.687 [8]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  13.308 [2]	|■■■■■■■■■■
+  14.930 [3]	|■■■■■■■■■■■■■■■
+  16.552 [3]	|■■■■■■■■■■■■■■■
+  18.174 [2]	|■■■■■■■■■■
+  19.795 [4]	|■■■■■■■■■■■■■■■■■■■■
+
+
+Latency distribution:
+  10% in 9.9925 secs
+  25% in 11.5817 secs
+  50% in 12.6968 secs
+  75% in 18.0963 secs
+  90% in 19.4010 secs
+  95% in 19.7954 secs
+  0% in 0.0000 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0095 secs, 3.5778 secs, 19.7954 secs
+  DNS-lookup:	0.0094 secs, 0.0000 secs, 0.0183 secs
+  req write:	0.0001 secs, 0.0000 secs, 0.0007 secs
+  resp wait:	12.2503 secs, 3.5573 secs, 19.4004 secs
+  resp read:	0.8855 secs, 0.0003 secs, 5.3053 secs
+
+Status code distribution:
+  [200]	26 responses
+
+Error distribution:
+  [83]	Get http://localhost:8000/api/cats: net/http: request canceled (Client.Timeout exceeded while awaiting headers)
+
