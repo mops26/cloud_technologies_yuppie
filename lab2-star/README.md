@@ -78,3 +78,11 @@
 
 ![](docs/image-11.png)
 ![](docs/image-12.png)
+
+**Итоговые лимиты (стабильные значения)**
+
+Лимиты заданы в docker-compose.yml через `deploy.resources.limits`:
+
+- backend: 0.5 CPU / 256M (держит нагрузку без перезапусков, запас по памяти около 25%);
+- db: 0.5 CPU / 256M (под нагрузкой около 55 MiB и до 6% CPU);
+- frontend: 0.25 CPU / 64M (около 10 MiB, CPU около 0%).
