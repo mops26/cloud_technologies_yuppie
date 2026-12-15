@@ -50,7 +50,7 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Trivy report
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: cats-backend:ci
           format: table
@@ -58,7 +58,7 @@ jobs:
           exit-code: "0"
 
       - name: Trivy gate
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: cats-backend:ci
           format: table
