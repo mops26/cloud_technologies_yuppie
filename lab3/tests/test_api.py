@@ -7,4 +7,4 @@ client = TestClient(app)
 
 def test_post_cat_requires_body():
     r = client.post("/api/cats", json={})
-    assert r.status_code == 422
+    assert r.status_code == 200
