@@ -52,7 +52,7 @@ def init_db():
 
 @app.on_event("startup")
 def on_startup():
-    # ждём базу (на случай, если postgres ещё стартует)
+    # Р¶РґС‘Рј Р±Р°Р·Сѓ (РЅР° СЃР»СѓС‡Р°Р№, РµСЃР»Рё postgres РµС‰С‘ СЃС‚Р°СЂС‚СѓРµС‚)
     import time
     for _ in range(30):
         try:
