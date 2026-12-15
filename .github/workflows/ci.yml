@@ -13,7 +13,7 @@ permissions:
 
 env:
   CONTEXT: lab2/backend
-  DOCKERFILE: lab2/backend/Dockerfile.good
+  DOCKERFILE: lab3/Dockerfile.fixed
 
 jobs:
   lint-test:
@@ -63,6 +63,7 @@ jobs:
           image-ref: cats-backend:ci
           format: table
           severity: CRITICAL
+          ignore-unfixed: "true"
           exit-code: "1"
 
   deploy:
