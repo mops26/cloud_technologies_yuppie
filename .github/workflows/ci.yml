@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    paths:
+      - ".github/workflows/**"
+      - "lab2/backend/**"
+      - "lab3/**"
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CONTEXT: lab2/backend
+  DOCKERFILE: lab2/backend/Dockerfile.good
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            lab2/backend/requirements.txt
+            lab3/requirements-dev.txt
+      - run: pip install -r lab2/backend/requirements.txt -r lab3/requirements-dev.txt
+      - run: ruff check lab2/backend lab3/tests
+      - run: python -m pytest lab3/tests -v
+        env:
+          PYTHONPATH: lab2/backend
+
+  build-scan:
+    needs: lint-test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: ${{ env.CONTEXT }}
+          file: ${{ env.DOCKERFILE }}
+          load: true
+          push: false
+          tags: cats-backend:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Trivy report
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: cats-backend:ci
+          format: table
+          severity: HIGH,CRITICAL
+          exit-code: "0"
+
+      - name: Trivy gate
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: cats-backend:ci
+          format: table
+          severity: CRITICAL
+          exit-code: "1"
+
+  deploy:
+    needs: build-scan
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "заглушка деплоя, настоящий деплой в пункте 3"
