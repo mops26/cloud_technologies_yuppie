@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: cats
+      POSTGRES_PASSWORD: cats
+      POSTGRES_DB: cats
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cats -d cats"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    image: "${CATS_IMAGE:?Set CATS_IMAGE}"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: cats
+      DB_USER: cats
+      DB_PASSWORD: cats
+    ports:
+      - "8001:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

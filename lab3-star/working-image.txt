@@ -1,0 +1,1 @@
+ghcr.io/mops26/cloud_technologies_yuppie/cats-backend:b0bd33dbca2b7a3f59b8281a2561123c481c1f9a
