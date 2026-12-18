@@ -68,6 +68,22 @@ jobs:
           severity: CRITICAL
           ignore-unfixed: "true"
           exit-code: "1"
+          
+      - name: Log in to GHCR
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/lab3-part2' || github.ref == 'refs/heads/main')
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish scanned image
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/lab3-part2' || github.ref == 'refs/heads/main')
+        env:
+          IMAGE: ghcr.io/mops26/cloud_technologies_yuppie/cats-backend
+        run: |
+          docker tag cats-backend:ci "$IMAGE:$GITHUB_SHA"
+          docker push "$IMAGE:$GITHUB_SHA"
 
   deploy:
     needs: build-scan
