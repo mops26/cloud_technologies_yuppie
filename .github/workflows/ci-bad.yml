@@ -1,0 +1,21 @@
+name: Lab3 - bad CI
+
+on:
+  push:
+    branches:
+      - lab3-part2
+    paths:
+      - ".github/workflows/ci-bad.yml"
+      - "lab2/backend/**"
+      - 'lab3/**'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build backend image
+        run: docker build --no-cache -f lab3/Dockerfile.fixed -t cats-backend:latest lab2/backend
