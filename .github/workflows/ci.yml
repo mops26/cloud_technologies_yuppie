@@ -87,6 +87,33 @@ jobs:
 
   deploy:
     needs: build-scan
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/lab3-part2' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: read
+    env:
+      CATS_IMAGE: ghcr.io/mops26/cloud_technologies_yuppie/cats-backend:${{ github.sha }}
+      COMPOSE_FILE: lab2/docker-compose.yml:lab3/compose.deploy.yml
+
     steps:
-      - run: echo "заглушка деплоя, настоящий деплой в пункте 3"
+      - uses: actions/checkout@v4
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Deploy with Docker Compose
+        run: |
+          docker compose pull
+          docker compose up -d --no-build --wait --wait-timeout 120
+
+      - name: Check live API
+        run: curl --fail --show-error --include --retry 10 --retry-connrefused --retry-delay 2 http://localhost:8000/api/cats
+
+      - name: Show container logs on failure
+        if: failure()
+        run: docker compose logs --no-color --tail 50
