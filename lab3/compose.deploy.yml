@@ -1,0 +1,4 @@
+services:
+  backend:
+    image: "${CATS_IMAGE:?Set CATS_IMAGE before deployment}"
+    
