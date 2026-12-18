@@ -4,7 +4,7 @@
 
 1. **lint-test**: `ruff check` и `pytest` (тест в `lab3/tests/`, БД не нужна).
 2. **build-scan**: сборка образа из лабы 2 (`docker/build-push-action`), отчёт Trivy по HIGH и CRITICAL (не валит пайплайн) и security-gate: Trivy падает на CRITICAL.
-3. **deploy**: заглушка, запускается только если предыдущие стадии зелёные (`needs`).
+3. **deploy**: скачивает опубликованный образ из GHCR, запускает сервис через Docker Compose и проверяет `/api/cats` командой `curl`.
 
 Что я сделала:
 
