@@ -119,7 +119,7 @@ Gate: `trivy image` с `severity: CRITICAL` и `exit-code: 1`. Образ соб
 
 Когда образ уже лежал в GHCR, я настроила автоматический деплой. GitHub Actions скачал образ с тегом текущего коммита и запустил сервис через Docker Compose на временной машине GitHub. В конце пайплайн сам сделал curl к /api/cats и получил 200 OK и []. База была пустая, так что котов в ответе пока ноль, но сервис работает
 
-![Ответ API в логе GitHub Actions](docs/ci-curl.png)
+![Ответ API в логе GitHub Actions](docs/ci curl.png)
 
 ## Выводы
 
