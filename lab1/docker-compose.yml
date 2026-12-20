@@ -1,0 +1,68 @@
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: cats
+      POSTGRES_PASSWORD: cats
+      POSTGRES_DB: cats
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend1:
+    build: ./backend
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: cats
+      DB_USER: cats
+      DB_PASSWORD: cats
+      BACKEND_ID: backend-1
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+  backend2:
+    build: ./backend
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: cats
+      DB_USER: cats
+      DB_PASSWORD: cats
+      BACKEND_ID: backend-2
+    depends_on:
+      - db
+
+  frontend:
+    image: nginx:alpine
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend1
+      - backend2
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./nginx/conf.d/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+      - ./nginx/.htpasswd:/etc/nginx/.htpasswd:ro
+      - ./docs:/usr/share/nginx/docs:ro
+      - ./other-site:/usr/share/nginx/other-site:ro
+      - ./admin:/usr/share/nginx/admin:ro
+    depends_on:
+      - backend1
+      - backend2
+
+volumes:
+  pgdata:
